@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>18U Volleyball Training</title>
+    <style>
+      :root {
+        --bg-color: #f4f4f9;
+        --text-color: #333;
+        --card-bg: #ffffff;
+        --primary: #2563eb; /* Tier 1 Blue */
+        --secondary: #059669; /* Tier 2 Green */
+        --accent: #d97706; /* Warmup Orange */
+      }
+
+      body {
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+          Helvetica, Arial, sans-serif;
+        background-color: var(--bg-color);
+        color: var(--text-color);
+        margin: 0;
+        padding: 20px;
+        line-height: 1.6;
+      }
+
+      .container {
+        max-width: 600px;
+        margin: 0 auto;
+      }
+
+      header {
+        text-align: center;
+        margin-bottom: 30px;
+      }
+
+      h1 {
+        margin: 0;
+        font-size: 2rem;
+        color: #111;
+      }
+
+      p.subtitle {
+        color: #666;
+        margin-top: 5px;
+      }
+
+      .section-title {
+        background: #333;
+        color: white;
+        padding: 10px 15px;
+        border-radius: 8px;
+        margin-top: 30px;
+        margin-bottom: 15px;
+        font-size: 1.2rem;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+
+      .warmup-header {
+        background-color: var(--accent);
+      }
+      .tier1-header {
+        background-color: var(--primary);
+      }
+      .tier2-header {
+        background-color: var(--secondary);
+      }
+
+      .card {
+        background: var(--card-bg);
+        border-radius: 10px;
+        padding: 15px;
+        margin-bottom: 15px;
+        box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+        border-left: 5px solid #ccc;
+        transition: transform 0.2s;
+      }
+
+      .card:hover {
+        transform: translateY(-2px);
+      }
+
+      .card.warmup {
+        border-left-color: var(--accent);
+      }
+      .card.tier1 {
+        border-left-color: var(--primary);
+      }
+      .card.tier2 {
+        border-left-color: var(--secondary);
+      }
+
+      .exercise-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+      }
+
+      .exercise-name {
+        font-weight: 700;
+        font-size: 1.1rem;
+        margin: 0;
+      }
+
+      .reps {
+        background: #eee;
+        padding: 4px 8px;
+        border-radius: 4px;
+        font-weight: 600;
+        font-size: 0.9rem;
+        white-space: nowrap;
+      }
+
+      .notes {
+        font-size: 0.9rem;
+        color: #555;
+        margin: 8px 0;
+      }
+
+      .actions {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-top: 10px;
+        border-top: 1px solid #eee;
+        padding-top: 10px;
+      }
+
+      .video-link {
+        text-decoration: none;
+        color: var(--primary);
+        font-weight: 600;
+        font-size: 0.9rem;
+        display: flex;
+        align-items: center;
+      }
+
+      .video-link:hover {
+        text-decoration: underline;
+      }
+
+      /* Custom Checkbox */
+      .set-tracker {
+        display: flex;
+        gap: 5px;
+        align-items: center;
+      }
+
+      .set-label {
+        font-size: 0.8rem;
+        color: #888;
+        margin-right: 5px;
+      }
+
+      .check-box {
+        width: 20px;
+        height: 20px;
+        border: 2px solid #ddd;
+        border-radius: 50%;
+        cursor: pointer;
+        display: inline-block;
+      }
+
+      .check-box.checked {
+        background-color: #4ade80;
+        border-color: #4ade80;
+      }
+
+      footer {
+        text-align: center;
+        margin-top: 40px;
+        font-size: 0.8rem;
+        color: #888;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <header>
+        <h1>18U Volleyball</h1>
+        <p class="subtitle">Strength & Conditioning Board</p>
+      </header>
+
+      <div class="section-title warmup-header">
+        <span>Warm-Up</span>
+        <span>2 Rounds</span>
+      </div>
+
+      <div class="card warmup">
+        <div class="exercise-header">
+          <h3 class="exercise-name">A1. Monkey Bars</h3>
+          <span class="reps">2 x 30s</span>
+        </div>
+        <p class="notes">Grip & spinal decompression. Hang or traverse.</p>
+        <div class="actions">
+          <a
+            href="https://www.youtube.com/results?search_query=monkey+bar+hang+technique"
+            target="_blank"
+            class="video-link"
+            >▶ Watch Demo</a
+          >
+          <div class="set-tracker">
+            <span class="set-label">Sets:</span>
+            <div
+              class="check-box"
+              onclick="this.classList.toggle('checked')"
+            ></div>
+            <div
+              class="check-box"
+              onclick="this.classList.toggle('checked')"
+            ></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card warmup">
+        <div class="exercise-header">
+          <h3 class="exercise-name">A2. Side Lying Hip IR</h3>
+          <span class="reps">2 x 5e @ 5s</span>
+        </div>
+        <p class="notes">
+          Internal Rotation. Lift top foot, keep knees together. Hold 5s.
+        </p>
+        <div class="actions">
+          <a
+            href="https://www.youtube.com/results?search_query=side+lying+hip+internal+rotation"
+            target="_blank"
+            class="video-link"
+            >▶ Watch Demo</a
+          >
+          <div class="set-tracker">
+            <div
+              class="check-box"
+              onclick="this.classList.toggle('checked')"
+            ></div>
+            <div
+              class="check-box"
+              onclick="this.classList.toggle('checked')"
+            ></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card warmup">
+        <div class="exercise-header">
+          <h3 class="exercise-name">A3. Backward Leopard Slide</h3>
+          <span class="reps">2 Trips</span>
+        </div>
+        <p class="notes">
+          Knees hovering 1 inch off floor. Flat back. Move backward.
+        </p>
+        <div class="actions">
+          <a
+            href="https://www.youtube.com/results?search_query=backward+leopard+crawl"
+            target="_blank"
+            class="video-link"
+            >▶ Watch Demo</a
+          >
+          <div class="set-tracker">
+            <div
+              class="check-box"
+              onclick="this.classList.toggle('checked')"
+            ></div>
+            <div
+              class="check-box"
+              onclick="this.classList.toggle('checked')"
+            ></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card warmup">
+        <div class="exercise-header">
+          <h3 class="exercise-name">A4. Knees Side to Side</h3>
+          <span class="reps">2 x 5e</span>
+        </div>
+        <p class="notes">Lumbar rotation/mobility (Windshield Wipers).</p>
+        <div class="actions">
+          <a
+            href="https://www.youtube.com/results?search_query=lying+knees+side+to+side+stretch"
+            target="_blank"
+            class="video-link"
+            >▶ Watch Demo</a
+          >
+          <div class="set-tracker">
+            <div
+              class="check-box"
+              onclick="this.classList.toggle('checked')"
+            ></div>
+            <div
+              class="check-box"
+              onclick="this.classList.toggle('checked')"
+            ></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="section-title tier1-header">
+        <span>Tier 1: Power</span>
+        <span>4 Rounds</span>
+      </div>
+
+      <div class="card tier1">
+        <div class="exercise-header">
+          <h3 class="exercise-name">1a. BB Front Squat</h3>
+          <span class="reps">4 x 4</span>
+        </div>
+        <p class="notes">Vertical torso. Elbows high.</p>
+        <div class="actions">
+          <a
+            href="https://www.youtube.com/results?search_query=barbell+front+squat+form"
+            target="_blank"
+            class="video-link"
+            >▶ Watch Demo</a
+          >
+          <div class="set-tracker">
+            <div
+              class="check-box"
+              onclick="this.classList.toggle('checked')"
+            ></div>
+            <div
+              class="check-box"
+              onclick="this.classList.toggle('checked')"
+            ></div>
+            <div
+              class="check-box"
+              onclick="this.classList.toggle('checked')"
+            ></div>
+            <div
+              class="check-box"
+              onclick="this.classList.toggle('checked')"
+            ></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card tier1">
+        <div class="exercise-header">
+          <h3 class="exercise-name">1b. Coach Teammate</h3>
+          <span class="reps">Rest</span>
+        </div>
+        <p class="notes">Active rest. Watch your partner's form.</p>
+      </div>
+
+      <div class="card tier1">
+        <div class="exercise-header">
+          <h3 class="exercise-name">1c. Drop Jump Over Hurdle</h3>
+          <span class="reps">4 x 1</span>
+        </div>
+        <p class="notes">
+          Step off box, explode immediately over hurdle. Fast contact.
+        </p>
+        <div class="actions">
+          <a
+            href="https://www.youtube.com/results?search_query=drop+jump+over+hurdle"
+            target="_blank"
+            class="video-link"
+            >▶ Watch Demo</a
+          >
+          <div class="set-tracker">
+            <div
+              class="check-box"
+              onclick="this.classList.toggle('checked')"
+            ></div>
+            <div
+              class="check-box"
+              onclick="this.classList.toggle('checked')"
+            ></div>
+            <div
+              class="check-box"
+              onclick="this.classList.toggle('checked')"
+            ></div>
+            <div
+              class="check-box"
+              onclick="this.classList.toggle('checked')"
+            ></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card tier1">
+        <div class="exercise-header">
+          <h3 class="exercise-name">1d. Open Book Press 1.0</h3>
+          <span class="reps">4 x 5e</span>
+        </div>
+        <p class="notes">Thoracic mobility + light press.</p>
+        <div class="actions">
+          <a
+            href="https://www.youtube.com/results?search_query=open+book+stretch+with+press"
+            target="_blank"
+            class="video-link"
+            >▶ Watch Demo</a
+          >
+          <div class="set-tracker">
+            <div
+              class="check-box"
+              onclick="this.classList.toggle('checked')"
+            ></div>
+            <div
+              class="check-box"
+              onclick="this.classList.toggle('checked')"
+            ></div>
+            <div
+              class="check-box"
+              onclick="this.classList.toggle('checked')"
+            ></div>
+            <div
+              class="check-box"
+              onclick="this.classList.toggle('checked')"
+            ></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="section-title tier2-header">
+        <span>Tier 2: Accessory</span>
+        <span>3 Rounds</span>
+      </div>
+
+      <div class="card tier2">
+        <div class="exercise-header">
+          <h3 class="exercise-name">2a. 1 Arm DB Row</h3>
+          <span class="reps">3 x 4e @ 4s</span>
+        </div>
+        <p class="notes">4 second lowering phase (eccentric).</p>
+        <div class="actions">
+          <a
+            href="https://www.youtube.com/results?search_query=one+arm+dumbbell+row+tempo"
+            target="_blank"
+            class="video-link"
+            >▶ Watch Demo</a
+          >
+          <div class="set-tracker">
+            <div
+              class="check-box"
+              onclick="this.classList.toggle('checked')"
+            ></div>
+            <div
+              class="check-box"
+              onclick="this.classList.toggle('checked')"
+            ></div>
+            <div
+              class="check-box"
+              onclick="this.classList.toggle('checked')"
+            ></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card tier2">
+        <div class="exercise-header">
+          <h3 class="exercise-name">2b. MB 45° Slam</h3>
+          <span class="reps">3 x 4e</span>
+        </div>
+        <p class="notes">Rotational power. Slam hard at angle.</p>
+        <div class="actions">
+          <a
+            href="https://www.youtube.com/results?search_query=medicine+ball+45+degree+slam"
+            target="_blank"
+            class="video-link"
+            >▶ Watch Demo</a
+          >
+          <div class="set-tracker">
+            <div
+              class="check-box"
+              onclick="this.classList.toggle('checked')"
+            ></div>
+            <div
+              class="check-box"
+              onclick="this.classList.toggle('checked')"
+            ></div>
+            <div
+              class="check-box"
+              onclick="this.classList.toggle('checked')"
+            ></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card tier2">
+        <div class="exercise-header">
+          <h3 class="exercise-name">2c. DB Step-Up</h3>
+          <span class="reps">3 x 4e</span>
+        </div>
+        <p class="notes">Control the descent. Drive through the heel.</p>
+        <div class="actions">
+          <a
+            href="https://www.youtube.com/results?search_query=dumbbell+step+up"
+            target="_blank"
+            class="video-link"
+            >▶ Watch Demo</a
+          >
+          <div class="set-tracker">
+            <div
+              class="check-box"
+              onclick="this.classList.toggle('checked')"
+            ></div>
+            <div
+              class="check-box"
+              onclick="this.classList.toggle('checked')"
+            ></div>
+            <div
+              class="check-box"
+              onclick="this.classList.toggle('checked')"
+            ></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card tier2">
+        <div class="exercise-header">
+          <h3 class="exercise-name">2d. BB RDL</h3>
+          <span class="reps">3 x 4</span>
+        </div>
+        <p class="notes">
+          Romanian Deadlift. Hinge hips back. Slight knee bend.
+        </p>
+        <div class="actions">
+          <a
+            href="https://www.youtube.com/results?search_query=barbell+rdl+form"
+            target="_blank"
+            class="video-link"
+            >▶ Watch Demo</a
+          >
+          <div class="set-tracker">
+            <div
+              class="check-box"
+              onclick="this.classList.toggle('checked')"
+            ></div>
+            <div
+              class="check-box"
+              onclick="this.classList.toggle('checked')"
+            ></div>
+            <div
+              class="check-box"
+              onclick="this.classList.toggle('checked')"
+            ></div>
+          </div>
+        </div>
+      </div>
+
+      <footer>
+        <p>18U Volleyball Program • Based on Whiteboard Plan</p>
+      </footer>
+    </div>
+  </body>
+</html>
