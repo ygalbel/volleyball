@@ -1,751 +1,143 @@
 <!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>18U Volleyball Training</title>
-    <style>
-      :root {
-        --bg-color: #f4f4f9;
-        --text-color: #333;
-        --card-bg: #ffffff;
-        --primary: #2563eb;
-        --secondary: #059669;
-        --accent: #d97706;
-        --input-bg: #f3f4f6;
-      }
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
 
-      body {
-        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
-          Helvetica, Arial, sans-serif;
-        background-color: var(--bg-color);
-        color: var(--text-color);
-        margin: 0;
-        padding: 20px;
-        padding-bottom: 80px;
-        line-height: 1.6;
-      }
+<div class="toast" id="toast">Copied to clipboard!</div>
 
-      .container {
-        max-width: 600px;
-        margin: 0 auto;
-        display: none; /* Hidden until login */
-      }
-
-      /* Login Screen Styles */
-      #login-screen {
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        justify-content: center;
-        height: 80vh;
-        text-align: center;
-      }
-
-      .google-btn {
-        background-color: white;
-        color: #333;
-        border: 1px solid #ccc;
-        padding: 10px 20px;
-        border-radius: 5px;
-        font-weight: 600;
-        cursor: pointer;
-        display: flex;
-        align-items: center;
-        gap: 10px;
-        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
-        font-size: 1rem;
-        margin-top: 20px;
-      }
-
-      header {
-        text-align: center;
-        margin-bottom: 20px;
-        position: relative;
-      }
-      .user-info {
-        font-size: 0.8rem;
-        color: #666;
-        margin-bottom: 10px;
-      }
-      .logout-link {
-        color: var(--primary);
-        text-decoration: underline;
-        cursor: pointer;
-      }
-
-      h1 {
-        margin: 0;
-        font-size: 2rem;
-        color: #111;
-      }
-      p.subtitle {
-        color: #666;
-        margin-top: 5px;
-      }
-
-      .section-title {
-        background: #333;
-        color: white;
-        padding: 10px 15px;
-        border-radius: 8px;
-        margin-top: 25px;
-        margin-bottom: 15px;
-        font-size: 1.1rem;
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-      }
-      .warmup-header {
-        background-color: var(--accent);
-      }
-      .tier1-header {
-        background-color: var(--primary);
-      }
-      .tier2-header {
-        background-color: var(--secondary);
-      }
-
-      .card {
-        background: var(--card-bg);
-        border-radius: 10px;
-        padding: 15px;
-        margin-bottom: 15px;
-        box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
-        border-left: 5px solid #ccc;
-      }
-      .card.warmup {
-        border-left-color: var(--accent);
-      }
-      .card.tier1 {
-        border-left-color: var(--primary);
-      }
-      .card.tier2 {
-        border-left-color: var(--secondary);
-      }
-
-      .exercise-header {
-        display: flex;
-        justify-content: space-between;
-        align-items: flex-start;
-      }
-      .exercise-name {
-        font-weight: 700;
-        font-size: 1.1rem;
-        margin: 0;
-      }
-      .reps {
-        background: #eee;
-        padding: 4px 8px;
-        border-radius: 4px;
-        font-weight: 600;
-        font-size: 0.9rem;
-      }
-      .notes {
-        font-size: 0.9rem;
-        color: #555;
-        margin: 8px 0;
-      }
-
-      .actions {
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        margin-top: 10px;
-        border-top: 1px solid #eee;
-        padding-top: 10px;
-        flex-wrap: wrap;
-        gap: 10px;
-      }
-
-      .video-link {
-        text-decoration: none;
-        color: var(--primary);
-        font-weight: 600;
-        font-size: 0.8rem;
-      }
-      .weight-input {
-        background: var(--input-bg);
-        border: 1px solid #ddd;
-        border-radius: 4px;
-        padding: 5px 8px;
-        width: 80px;
-        font-size: 0.9rem;
-      }
-
-      .set-tracker {
-        display: flex;
-        gap: 6px;
-        align-items: center;
-      }
-      .check-box {
-        width: 24px;
-        height: 24px;
-        border: 2px solid #ddd;
-        border-radius: 50%;
-        cursor: pointer;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        font-size: 12px;
-        color: white;
-        transition: all 0.2s;
-      }
-      .check-box.checked {
-        background-color: #4ade80;
-        border-color: #4ade80;
-      }
-      .check-box.checked::after {
-        content: "✓";
-      }
-
-      .floating-menu {
-        position: fixed;
-        bottom: 20px;
-        left: 50%;
-        transform: translateX(-50%);
-        background: white;
-        padding: 10px 20px;
-        border-radius: 50px;
-        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
-        display: flex;
-        gap: 15px;
-        z-index: 100;
-      }
-      .btn {
-        border: none;
-        padding: 8px 16px;
-        border-radius: 20px;
-        font-weight: 600;
-        cursor: pointer;
-        font-size: 0.9rem;
-      }
-      .btn-copy {
-        background-color: #333;
-        color: white;
-      }
-      .btn-reset {
-        background-color: #fee2e2;
-        color: #dc2626;
-      }
-
-      .toast {
-        position: fixed;
-        top: 20px;
-        left: 50%;
-        transform: translateX(-50%);
-        background: #333;
-        color: white;
-        padding: 10px 20px;
-        border-radius: 20px;
-        opacity: 0;
-        transition: opacity 0.3s;
-        pointer-events: none;
-        z-index: 200;
-      }
-
-      /* Loading Spinner */
-      .loader {
-        border: 4px solid #f3f3f3;
-        border-top: 4px solid #3498db;
-        border-radius: 50%;
-        width: 30px;
-        height: 30px;
-        animation: spin 1s linear infinite;
-        display: none;
-        margin: 20px auto;
-      }
-      @keyframes spin {
-        0% {
-          transform: rotate(0deg);
-        }
-        100% {
-          transform: rotate(360deg);
-        }
-      }
-    </style>
-  </head>
-  <body>
-    <div class="toast" id="toast">Copied to clipboard!</div>
-
-    <div id="login-screen">
-      <h1>18U Volleyball</h1>
-      <p>Sign in to save your workout progress</p>
-      <button id="google-login-btn" class="google-btn">
-        <svg
-          width="18"
-          height="18"
-          xmlns="http://www.w3.org/2000/svg"
-          viewBox="0 0 48 48"
-        >
-          <path
-            fill="#FFC107"
-            d="M43.611,20.083H42V20H24v8h11.303c-1.649,4.657-6.08,8-11.303,8c-6.627,0-12-5.373-12-12c0-6.627,5.373-12,12-12c3.059,0,5.842,1.154,7.961,3.039l5.657-5.657C34.046,6.053,29.268,4,24,4C12.955,4,4,12.955,4,24c0,11.045,8.955,20,20,20c11.045,0,20-8.955,20-20C44,22.659,43.862,21.35,43.611,20.083z"
-          />
-          <path
-            fill="#FF3D00"
-            d="M6.306,14.691l6.571,4.819C14.655,15.108,18.961,12,24,12c3.059,0,5.842,1.154,7.961,3.039l5.657-5.657C34.046,6.053,29.268,4,24,4C16.318,4,9.656,8.337,6.306,14.691z"
-          />
-          <path
-            fill="#4CAF50"
-            d="M24,44c5.166,0,9.86-1.977,13.409-5.192l-6.19-5.238C29.211,35.091,26.715,36,24,36c-5.202,0-9.619-3.317-11.283-7.946l-6.522,5.025C9.505,39.556,16.227,44,24,44z"
-          />
-          <path
-            fill="#1976D2"
-            d="M43.611,20.083H42V20H24v8h11.303c-0.792,2.237-2.231,4.166-4.087,5.571c0.001-0.001,0.002-0.001,0.003-0.002l6.19,5.238C36.971,39.205,44,34,44,24C44,22.659,43.862,21.35,43.611,20.083z"
-          />
-        </svg>
+<div id="login-screen">
+    <h1>18U Volleyball</h1>
+    <p>Sign in to save your workout progress</p>
+    <button id="google-login-btn" class="google-btn">
+        <svg width="18" height="18" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48"><path fill="#FFC107" d="M43.611,20.083H42V20H24v8h11.303c-1.649,4.657-6.08,8-11.303,8c-6.627,0-12-5.373-12-12c0-6.627,5.373-12,12-12c3.059,0,5.842,1.154,7.961,3.039l5.657-5.657C34.046,6.053,29.268,4,24,4C12.955,4,4,12.955,4,24c0,11.045,8.955,20,20,20c11.045,0,20-8.955,20-20C44,22.659,43.862,21.35,43.611,20.083z"/><path fill="#FF3D00" d="M6.306,14.691l6.571,4.819C14.655,15.108,18.961,12,24,12c3.059,0,5.842,1.154,7.961,3.039l5.657-5.657C34.046,6.053,29.268,4,24,4C16.318,4,9.656,8.337,6.306,14.691z"/><path fill="#4CAF50" d="M24,44c5.166,0,9.86-1.977,13.409-5.192l-6.19-5.238C29.211,35.091,26.715,36,24,36c-5.202,0-9.619-3.317-11.283-7.946l-6.522,5.025C9.505,39.556,16.227,44,24,44z"/><path fill="#1976D2" d="M43.611,20.083H42V20H24v8h11.303c-0.792,2.237-2.231,4.166-4.087,5.571c0.001-0.001,0.002-0.001,0.003-0.002l6.19,5.238C36.971,39.205,44,34,44,24C44,22.659,43.862,21.35,43.611,20.083z"/></svg>
         Sign in with Google
-      </button>
-    </div>
+    </button>
+</div>
 
-    <div class="container" id="app-container">
-      <header>
+<div class="container" id="app-container">
+    <header>
         <div class="user-info">
-          Logged in as <span id="user-name">Player</span> •
-          <span class="logout-link" id="logout-btn">Logout</span>
+            Logged in as <span id="user-name">Player</span> • <span class="logout-link" id="logout-btn">Logout</span>
         </div>
         <h1>18U Volleyball</h1>
         <p class="subtitle">Cloud Synced Plan</p>
         <div class="loader" id="loader"></div>
-      </header>
+    </header>
 
-      <div class="section-title warmup-header">
-        <span>Warm-Up</span><span>2 Rounds</span>
-      </div>
-
-      <div class="card warmup" data-id="a1">
-        <div class="exercise-header">
-          <h3 class="exercise-name">A1. Monkey Bars</h3>
-          <span class="reps">2 x 30s</span>
-        </div>
+    <div class="section-title warmup-header"><span>Warm-Up</span><span>2 Rounds</span></div>
+    
+    <div class="card warmup" data-id="a1">
+        <div class="exercise-header"><h3 class="exercise-name">A1. Monkey Bars</h3><span class="reps">2 x 30s</span></div>
         <p class="notes">Grip & spinal decompression.</p>
         <div class="actions">
-          <a
-            href="https://www.youtube.com/results?search_query=monkey+bar+hang"
-            target="_blank"
-            class="video-link"
-            >▶ Demo</a
-          >
-          <div class="set-tracker">
-            <div class="check-box"></div>
-            <div class="check-box"></div>
-          </div>
+            <a href="https://www.youtube.com/results?search_query=monkey+bar+hang" target="_blank" class="video-link">▶ Demo</a>
+            <div class="set-tracker"><div class="check-box"></div><div class="check-box"></div></div>
         </div>
-      </div>
-      <div class="card warmup" data-id="a2">
-        <div class="exercise-header">
-          <h3 class="exercise-name">A2. Side Lying Hip IR</h3>
-          <span class="reps">2 x 5e @ 5s</span>
-        </div>
+    </div>
+    <div class="card warmup" data-id="a2">
+        <div class="exercise-header"><h3 class="exercise-name">A2. Side Lying Hip IR</h3><span class="reps">2 x 5e @ 5s</span></div>
         <p class="notes">Internal Rotation. Hold 5s.</p>
         <div class="actions">
-          <a
-            href="https://www.youtube.com/results?search_query=side+lying+hip+internal+rotation"
-            target="_blank"
-            class="video-link"
-            >▶ Demo</a
-          >
-          <div class="set-tracker">
-            <div class="check-box"></div>
-            <div class="check-box"></div>
-          </div>
+            <a href="https://www.youtube.com/results?search_query=side+lying+hip+internal+rotation" target="_blank" class="video-link">▶ Demo</a>
+            <div class="set-tracker"><div class="check-box"></div><div class="check-box"></div></div>
         </div>
-      </div>
-      <div class="card warmup" data-id="a3">
-        <div class="exercise-header">
-          <h3 class="exercise-name">A3. Backward Leopard</h3>
-          <span class="reps">2 Trips</span>
-        </div>
+    </div>
+    <div class="card warmup" data-id="a3">
+        <div class="exercise-header"><h3 class="exercise-name">A3. Backward Leopard</h3><span class="reps">2 Trips</span></div>
         <p class="notes">Knees hovering off floor. Flat back.</p>
         <div class="actions">
-          <a
-            href="https://www.youtube.com/results?search_query=backward+leopard+crawl"
-            target="_blank"
-            class="video-link"
-            >▶ Demo</a
-          >
-          <div class="set-tracker">
-            <div class="check-box"></div>
-            <div class="check-box"></div>
-          </div>
+            <a href="https://www.youtube.com/results?search_query=backward+leopard+crawl" target="_blank" class="video-link">▶ Demo</a>
+            <div class="set-tracker"><div class="check-box"></div><div class="check-box"></div></div>
         </div>
-      </div>
-      <div class="card warmup" data-id="a4">
-        <div class="exercise-header">
-          <h3 class="exercise-name">A4. Knees Side to Side</h3>
-          <span class="reps">2 x 5e</span>
-        </div>
+    </div>
+    <div class="card warmup" data-id="a4">
+        <div class="exercise-header"><h3 class="exercise-name">A4. Knees Side to Side</h3><span class="reps">2 x 5e</span></div>
         <p class="notes">Lumbar rotation.</p>
         <div class="actions">
-          <a
-            href="https://www.youtube.com/results?search_query=lying+knees+side+to+side"
-            target="_blank"
-            class="video-link"
-            >▶ Demo</a
-          >
-          <div class="set-tracker">
-            <div class="check-box"></div>
-            <div class="check-box"></div>
-          </div>
+            <a href="https://www.youtube.com/results?search_query=lying+knees+side+to+side" target="_blank" class="video-link">▶ Demo</a>
+            <div class="set-tracker"><div class="check-box"></div><div class="check-box"></div></div>
         </div>
-      </div>
-
-      <div class="section-title tier1-header">
-        <span>Tier 1: Power</span><span>4 Rounds</span>
-      </div>
-
-      <div class="card tier1" data-id="1a">
-        <div class="exercise-header">
-          <h3 class="exercise-name">1a. BB Front Squat</h3>
-          <span class="reps">4 x 4</span>
-        </div>
-        <p class="notes">Vertical torso. Elbows high.</p>
-        <div class="actions">
-          <input type="text" class="weight-input" placeholder="Weight..." />
-          <div class="set-tracker">
-            <div class="check-box"></div>
-            <div class="check-box"></div>
-            <div class="check-box"></div>
-            <div class="check-box"></div>
-          </div>
-        </div>
-      </div>
-      <div class="card tier1" data-id="1b">
-        <div class="exercise-header">
-          <h3 class="exercise-name">1b. Coach Teammate</h3>
-          <span class="reps">Rest</span>
-        </div>
-        <p class="notes">Active rest. Watch your partner.</p>
-      </div>
-      <div class="card tier1" data-id="1c">
-        <div class="exercise-header">
-          <h3 class="exercise-name">1c. Drop Jump Over Hurdle</h3>
-          <span class="reps">4 x 1</span>
-        </div>
-        <p class="notes">Explode immediately over hurdle.</p>
-        <div class="actions">
-          <a
-            href="https://www.youtube.com/results?search_query=drop+jump+over+hurdle"
-            target="_blank"
-            class="video-link"
-            >▶ Demo</a
-          >
-          <div class="set-tracker">
-            <div class="check-box"></div>
-            <div class="check-box"></div>
-            <div class="check-box"></div>
-            <div class="check-box"></div>
-          </div>
-        </div>
-      </div>
-      <div class="card tier1" data-id="1d">
-        <div class="exercise-header">
-          <h3 class="exercise-name">1d. Open Book Press</h3>
-          <span class="reps">4 x 5e</span>
-        </div>
-        <p class="notes">Thoracic mobility + light press.</p>
-        <div class="actions">
-          <input type="text" class="weight-input" placeholder="Weight..." />
-          <div class="set-tracker">
-            <div class="check-box"></div>
-            <div class="check-box"></div>
-            <div class="check-box"></div>
-            <div class="check-box"></div>
-          </div>
-        </div>
-      </div>
-
-      <div class="section-title tier2-header">
-        <span>Tier 2: Accessory</span><span>3 Rounds</span>
-      </div>
-
-      <div class="card tier2" data-id="2a">
-        <div class="exercise-header">
-          <h3 class="exercise-name">2a. 1 Arm DB Row</h3>
-          <span class="reps">3 x 4e @ 4s</span>
-        </div>
-        <p class="notes">4s eccentric (lowering).</p>
-        <div class="actions">
-          <input type="text" class="weight-input" placeholder="Weight..." />
-          <div class="set-tracker">
-            <div class="check-box"></div>
-            <div class="check-box"></div>
-            <div class="check-box"></div>
-          </div>
-        </div>
-      </div>
-      <div class="card tier2" data-id="2b">
-        <div class="exercise-header">
-          <h3 class="exercise-name">2b. MB 45° Slam</h3>
-          <span class="reps">3 x 4e</span>
-        </div>
-        <p class="notes">Rotational power.</p>
-        <div class="actions">
-          <input type="text" class="weight-input" placeholder="Weight..." />
-          <div class="set-tracker">
-            <div class="check-box"></div>
-            <div class="check-box"></div>
-            <div class="check-box"></div>
-          </div>
-        </div>
-      </div>
-      <div class="card tier2" data-id="2c">
-        <div class="exercise-header">
-          <h3 class="exercise-name">2c. DB Step-Up</h3>
-          <span class="reps">3 x 4e</span>
-        </div>
-        <p class="notes">Drive through the heel.</p>
-        <div class="actions">
-          <input type="text" class="weight-input" placeholder="Weight..." />
-          <div class="set-tracker">
-            <div class="check-box"></div>
-            <div class="check-box"></div>
-            <div class="check-box"></div>
-          </div>
-        </div>
-      </div>
-      <div class="card tier2" data-id="2d">
-        <div class="exercise-header">
-          <h3 class="exercise-name">2d. BB RDL</h3>
-          <span class="reps">3 x 4</span>
-        </div>
-        <p class="notes">Hinge hips back. Slight knee bend.</p>
-        <div class="actions">
-          <input type="text" class="weight-input" placeholder="Weight..." />
-          <div class="set-tracker">
-            <div class="check-box"></div>
-            <div class="check-box"></div>
-            <div class="check-box"></div>
-          </div>
-        </div>
-      </div>
-
-      <div class="floating-menu">
-        <button class="btn btn-copy" id="copy-btn">Copy Log</button>
-        <button class="btn btn-reset" id="reset-btn">Clear</button>
-      </div>
     </div>
 
-    <script type="module">
-      // Import the functions you need from the SDKs you need
-      import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
-      import {
-        getAuth,
-        GoogleAuthProvider,
-        signInWithPopup,
-        signOut,
-        onAuthStateChanged,
-      } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js";
-      import {
-        getFirestore,
-        doc,
-        setDoc,
-        getDoc,
-        updateDoc,
-      } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
+    <div class="section-title tier1-header"><span>Tier 1: Power</span><span>4 Rounds</span></div>
+    
+    <div class="card tier1" data-id="1a">
+        <div class="exercise-header"><h3 class="exercise-name">1a. BB Front Squat</h3><span class="reps">4 x 4</span></div>
+        <p class="notes">Vertical torso. Elbows high.</p>
+        <div class="actions">
+            <input type="text" class="weight-input" placeholder="Weight...">
+            <div class="set-tracker"><div class="check-box"></div><div class="check-box"></div><div class="check-box"></div><div class="check-box"></div></div>
+        </div>
+    </div>
+    <div class="card tier1" data-id="1b">
+        <div class="exercise-header"><h3 class="exercise-name">1b. Coach Teammate</h3><span class="reps">Rest</span></div>
+        <p class="notes">Active rest. Watch your partner.</p>
+    </div>
+    <div class="card tier1" data-id="1c">
+        <div class="exercise-header"><h3 class="exercise-name">1c. Drop Jump Over Hurdle</h3><span class="reps">4 x 1</span></div>
+        <p class="notes">Explode immediately over hurdle.</p>
+        <div class="actions">
+            <a href="https://www.youtube.com/results?search_query=drop+jump+over+hurdle" target="_blank" class="video-link">▶ Demo</a>
+            <div class="set-tracker"><div class="check-box"></div><div class="check-box"></div><div class="check-box"></div><div class="check-box"></div></div>
+        </div>
+    </div>
+    <div class="card tier1" data-id="1d">
+        <div class="exercise-header"><h3 class="exercise-name">1d. Open Book Press</h3><span class="reps">4 x 5e</span></div>
+        <p class="notes">Thoracic mobility + light press.</p>
+        <div class="actions">
+            <input type="text" class="weight-input" placeholder="Weight...">
+            <div class="set-tracker"><div class="check-box"></div><div class="check-box"></div><div class="check-box"></div><div class="check-box"></div></div>
+        </div>
+    </div>
 
-      // --- PASTE YOUR FIREBASE CONFIG HERE ---
-      // Replace the object below with the one from your Firebase Console
-      // Your web app's Firebase configuration
-      // For Firebase JS SDK v7.20.0 and later, measurementId is optional
-      const firebaseConfig = {
-        apiKey: "AIzaSyAfEO3NZW33exsjGULPHSsFBudmkxW6tDc",
-        authDomain: "workout-app-b6a2b.firebaseapp.com",
-        projectId: "workout-app-b6a2b",
-        storageBucket: "workout-app-b6a2b.firebasestorage.app",
-        messagingSenderId: "1063412278822",
-        appId: "1:1063412278822:web:65497f1a3f4bf6de14a8e7",
-        measurementId: "G-0LMJ4RVDQ8",
-      };
+    <div class="section-title tier2-header"><span>Tier 2: Accessory</span><span>3 Rounds</span></div>
 
-      // ---------------------------------------
+    <div class="card tier2" data-id="2a">
+        <div class="exercise-header"><h3 class="exercise-name">2a. 1 Arm DB Row</h3><span class="reps">3 x 4e @ 4s</span></div>
+        <p class="notes">4s eccentric (lowering).</p>
+        <div class="actions">
+            <input type="text" class="weight-input" placeholder="Weight...">
+            <div class="set-tracker"><div class="check-box"></div><div class="check-box"></div><div class="check-box"></div></div>
+        </div>
+    </div>
+    <div class="card tier2" data-id="2b">
+        <div class="exercise-header"><h3 class="exercise-name">2b. MB 45° Slam</h3><span class="reps">3 x 4e</span></div>
+        <p class="notes">Rotational power.</p>
+        <div class="actions">
+            <input type="text" class="weight-input" placeholder="Weight...">
+            <div class="set-tracker"><div class="check-box"></div><div class="check-box"></div><div class="check-box"></div></div>
+        </div>
+    </div>
+    <div class="card tier2" data-id="2c">
+        <div class="exercise-header"><h3 class="exercise-name">2c. DB Step-Up</h3><span class="reps">3 x 4e</span></div>
+        <p class="notes">Drive through the heel.</p>
+        <div class="actions">
+            <input type="text" class="weight-input" placeholder="Weight...">
+            <div class="set-tracker"><div class="check-box"></div><div class="check-box"></div><div class="check-box"></div></div>
+        </div>
+    </div>
+    <div class="card tier2" data-id="2d">
+        <div class="exercise-header"><h3 class="exercise-name">2d. BB RDL</h3><span class="reps">3 x 4</span></div>
+        <p class="notes">Hinge hips back. Slight knee bend.</p>
+        <div class="actions">
+            <input type="text" class="weight-input" placeholder="Weight...">
+            <div class="set-tracker"><div class="check-box"></div><div class="check-box"></div><div class="check-box"></div></div>
+        </div>
+    </div>
 
-      // Initialize Firebase
-      const app = initializeApp(firebaseConfig);
-      const auth = getAuth(app);
-      const db = getFirestore(app);
-      const provider = new GoogleAuthProvider();
+    <div class="floating-menu">
+        <button class="btn btn-copy" id="copy-btn">Copy Log</button>
+        <button class="btn btn-reset" id="reset-btn">Clear</button>
+    </div>
 
-      // DOM Elements
-      const loginScreen = document.getElementById("login-screen");
-      const appContainer = document.getElementById("app-container");
-      const googleLoginBtn = document.getElementById("google-login-btn");
-      const logoutBtn = document.getElementById("logout-btn");
-      const userNameSpan = document.getElementById("user-name");
-      const loader = document.getElementById("loader");
+</div>
 
-      let currentUser = null;
+<script type="module" src="js/main.js"></script>
 
-      // Login Logic
-      googleLoginBtn.addEventListener("click", () => {
-        signInWithPopup(auth, provider)
-          .then((result) => {
-            // User signed in
-          })
-          .catch((error) => {
-            console.error("Login failed", error);
-            alert("Login failed: " + error.message);
-          });
-      });
-
-      // Logout Logic
-      logoutBtn.addEventListener("click", () => {
-        signOut(auth).then(() => {
-          // Sign-out successful.
-          location.reload();
-        });
-      });
-
-      // Auth State Observer
-      onAuthStateChanged(auth, (user) => {
-        if (user) {
-          currentUser = user;
-          userNameSpan.textContent = user.displayName;
-          loginScreen.style.display = "none";
-          appContainer.style.display = "block";
-          loadUserData(user.uid);
-        } else {
-          loginScreen.style.display = "flex";
-          appContainer.style.display = "none";
-        }
-      });
-
-      // --- DATABASE LOGIC ---
-
-      // Save Data to Firestore
-      async function saveWorkoutData() {
-        if (!currentUser) return;
-
-        const cards = document.querySelectorAll(".card");
-        let workoutData = {};
-
-        cards.forEach((card) => {
-          const id = card.getAttribute("data-id");
-          if (!id) return;
-
-          // Get sets
-          const checks = card.querySelectorAll(".check-box");
-          let setStatus = [];
-          checks.forEach((box) => {
-            setStatus.push(box.classList.contains("checked"));
-          });
-
-          // Get weight
-          const input = card.querySelector(".weight-input");
-          const weightVal = input ? input.value : "";
-
-          workoutData[id] = {
-            sets: setStatus,
-            weight: weightVal,
-          };
-        });
-
-        // Save to specific path: users -> userID -> data
-        try {
-          await setDoc(
-            doc(db, "users", currentUser.uid),
-            {
-              currentWorkout: workoutData,
-              lastUpdated: new Date(),
-            },
-            { merge: true }
-          );
-        } catch (e) {
-          console.error("Error saving document: ", e);
-        }
-      }
-
-      // Load Data from Firestore
-      async function loadUserData(uid) {
-        loader.style.display = "block";
-        const docRef = doc(db, "users", uid);
-        const docSnap = await getDoc(docRef);
-
-        if (docSnap.exists()) {
-          const data = docSnap.data().currentWorkout;
-          if (data) {
-            const cards = document.querySelectorAll(".card");
-            cards.forEach((card) => {
-              const id = card.getAttribute("data-id");
-              if (data[id]) {
-                // Restore Sets
-                const checks = card.querySelectorAll(".check-box");
-                checks.forEach((box, index) => {
-                  if (data[id].sets[index]) {
-                    box.classList.add("checked");
-                  }
-                });
-                // Restore Weight
-                const input = card.querySelector(".weight-input");
-                if (input) {
-                  input.value = data[id].weight;
-                }
-              }
-            });
-          }
-        }
-        loader.style.display = "none";
-      }
-
-      // --- EVENT LISTENERS FOR INTERACTION ---
-
-      // Attach click listeners to all checkboxes
-      document.querySelectorAll(".check-box").forEach((box) => {
-        box.addEventListener("click", function () {
-          this.classList.toggle("checked");
-          saveWorkoutData(); // Auto-save
-        });
-      });
-
-      // Attach change listeners to inputs (saves when you click away)
-      document.querySelectorAll(".weight-input").forEach((input) => {
-        input.addEventListener("change", function () {
-          saveWorkoutData(); // Auto-save
-        });
-      });
-
-      // Copy Log Function
-      document.getElementById("copy-btn").addEventListener("click", () => {
-        let logText =
-          "🏐 18U Workout Log (" + new Date().toLocaleDateString() + ")\n\n";
-        document.querySelectorAll(".card").forEach((card) => {
-          const name = card.querySelector(".exercise-name").innerText;
-          const input = card.querySelector(".weight-input");
-          const weight = input && input.value ? `(${input.value})` : "";
-          const checks = card.querySelectorAll(".check-box.checked");
-          const totalChecks = card.querySelectorAll(".check-box");
-
-          if (totalChecks.length > 0) {
-            logText += `${name} ${weight}: ${checks.length}/${totalChecks.length} sets\n`;
-          }
-        });
-
-        navigator.clipboard.writeText(logText).then(() => {
-          const toast = document.getElementById("toast");
-          toast.style.opacity = "1";
-          setTimeout(() => {
-            toast.style.opacity = "0";
-          }, 2000);
-        });
-      });
-
-      // Reset Function
-      document
-        .getElementById("reset-btn")
-        .addEventListener("click", async () => {
-          if (confirm("Start a new workout? This clears cloud data.")) {
-            // Clear UI
-            document
-              .querySelectorAll(".check-box")
-              .forEach((b) => b.classList.remove("checked"));
-            document
-              .querySelectorAll(".weight-input")
-              .forEach((i) => (i.value = ""));
-            // Clear Cloud
-            await saveWorkoutData();
-          }
-        });
-    </script>
-  </body>
+</body>
 </html>
